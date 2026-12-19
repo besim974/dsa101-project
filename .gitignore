@@ -1,0 +1,20 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large raw OULAD dataset (>100 MB GitHub limit)
+# Share studentVle.csv once via Google Drive and place it in:
+# data/Open University Learning Analytics Dataset/studentVle.csv
+**/studentVle.csv
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
