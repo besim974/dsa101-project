@@ -1034,7 +1034,7 @@ def build_presentation_html():
                         <strong>Notebook / Code Link:</strong> Fully reproducible pipeline stored in workspace:<br>
                         • Data Processing: <code>data/build_oulad_master.py</code> (Processes 10.6M clicks in 8.2 seconds top to bottom).<br>
                         • Figure Generation: <code>data/generate_checkpoint_figure.py</code> and <code>generate_presentation_deck.py</code>.<br>
-                        • Repository Link: <code>https://github.com/MetricMind-Analytics/dsa101-learning-analytics-checkpoint</code><br>
+                        • Repository Link: <code>https://github.com/besim974/dsa101-project</code><br>
                         <strong>Who Did What:</strong><br>
                         • <em>M. Mansur Güney:</em> Kaggle synthetic diagnostic audit, OULAD data pipeline engineering, demographic baseline modeling.<br>
                         • <em>M. Besim Güçlü:</em> Master table feature extraction, Day-30 early warning classification, held-out ROC-AUC evaluation.<br>
@@ -1101,15 +1101,13 @@ def main():
         size = os.path.getsize(pdf_path)
         print(f"SUCCESS: Generated {pdf_path} ({size:,} bytes)")
         
-        # Also copy to downloads / workspace aliases
+        # Also copy to workspace aliases
         import shutil
         checkpoint_pdf_alias = os.path.join(root_dir, 'TeamName_Checkpoint.pdf')
         shutil.copyfile(pdf_path, checkpoint_pdf_alias)
         dsa101_alias = os.path.join(root_dir, 'DSA_101_Project_Checkpoint.pdf')
         shutil.copyfile(pdf_path, dsa101_alias)
-        downloads_pdf = os.path.join(r"C:\Users\arif\Downloads", "Fun_Society_Checkpoint.pdf")
-        shutil.copyfile(pdf_path, downloads_pdf)
-        print(f"Copied to {checkpoint_pdf_alias}, {dsa101_alias}, and {downloads_pdf}")
+        print(f"Copied to {checkpoint_pdf_alias} and {dsa101_alias}")
 
 if __name__ == '__main__':
     main()

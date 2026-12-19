@@ -26,9 +26,11 @@ def hex_to_rgb(hex_str):
     return RGBColor(*(int(hex_str[i:i+2], 16) for i in (0, 2, 4)))
 
 def create_complete_presentation():
-    base_pptx = r'C:\Users\arif\Downloads\DSA 101 Checkpoint Presentation (1).pptx'
-    out_pptx = r'Fun_Society_Checkpoint.pptx'
-    downloads_pptx = r'C:\Users\arif\Downloads\Fun_Society_Checkpoint.pptx'
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    base_pptx = os.path.join(root_dir, 'Fun_Society_Checkpoint.pptx')
+    out_pptx = os.path.join(root_dir, 'Fun_Society_Checkpoint.pptx')
+    if not os.path.exists(base_pptx):
+        raise FileNotFoundError(f"Base PPTX template not found at: {base_pptx}")
 
     prs = Presentation(base_pptx)
     blank_layout = prs.slide_layouts[6]
@@ -350,7 +352,7 @@ def create_complete_presentation():
 
     f7_8 = [
         ("7", "Plan and risk", "Remaining Work with Owner and Date:\n• M. Mansur Güney (Due: 5 Dec 2026): Regularized baseline models, demographic adjustments, and 5-fold CV pipeline.\n• M. Besim Güçlü (Due: 12 Dec 2026): LightGBM/XGBoost gradient boosting models, threshold optimization, and AUC > 0.82.\n• Burak Bostancı (Due: 18 Dec 2026): TreeSHAP feature interaction plots, subgroup fairness audit across IMD deprivation deciles.\n• Full Team (Due: 21 Dec 2026): Final report synthesis, slide deck freeze, and formal presentation rehearsal.\nBiggest Risk: Socioeconomic confounding—early clicks may proxy digital access or regional deprivation (imd_band) rather than effort, creating intervention bias against disadvantaged students.\nFallback Plan: Implement subgroup fairness audits across IMD deciles; apply demographic parity re-weighting and separate threshold tuning if false positive rates deviate beyond the 80% four-fifths rule."),
-        ("8", "Reproducibility", "Notebook / Code Link: Fully reproducible pipeline stored in workspace:\n• Data Processing: data/build_oulad_master.py (Processes 10.6M clicks in 8.2 seconds top to bottom).\n• Figure Generation: data/generate_checkpoint_figure.py and generate_presentation_deck.py.\n• Repository Link: https://github.com/MetricMind-Analytics/dsa101-learning-analytics-checkpoint\nWho Did What:\n• M. Mansur Güney: Kaggle synthetic diagnostic audit, OULAD data pipeline engineering, demographic baseline modeling.\n• M. Besim Güçlü: Master table feature extraction, Day-30 early warning classification, held-out ROC-AUC evaluation.\n• Burak Bostancı: Publication figure generation, Explainable AI feature attribution, limits documentation, presentation deck design.\nAI Tools Used: Antigravity IDE (Gemini 3.8 Flash High) was used for Python vectorized script acceleration, matplotlib visualization styling, and rubric alignment auditing. All data interpretations, scientific decisions, and code executions verified by team members. At final, the notebook runs top to bottom.")
+        ("8", "Reproducibility", "Notebook / Code Link: Fully reproducible pipeline stored in workspace:\n• Data Processing: data/build_oulad_master.py (Processes 10.6M clicks in 8.2 seconds top to bottom).\n• Figure Generation: data/generate_checkpoint_figure.py and generate_presentation_deck.py.\n• Repository Link: https://github.com/besim974/dsa101-project\nWho Did What:\n• M. Mansur Güney: Kaggle synthetic diagnostic audit, OULAD data pipeline engineering, demographic baseline modeling.\n• M. Besim Güçlü: Master table feature extraction, Day-30 early warning classification, held-out ROC-AUC evaluation.\n• Burak Bostancı: Publication figure generation, Explainable AI feature attribution, limits documentation, presentation deck design.\nAI Tools Used: Antigravity IDE (Gemini 3.8 Flash High) was used for Python vectorized script acceleration, matplotlib visualization styling, and rubric alignment auditing. All data interpretations, scientific decisions, and code executions verified by team members. At final, the notebook runs top to bottom.")
     ]
     for row_idx, (num, name, content) in enumerate(f7_8, start=1):
         c0 = t9.cell(row_idx, 0)
@@ -383,8 +385,7 @@ def create_complete_presentation():
     sldIdLst.insert(4, sldId_beyond)
 
     prs.save(out_pptx)
-    shutil.copyfile(out_pptx, downloads_pptx)
-    print(f"SUCCESS: Created {out_pptx} and {downloads_pptx} with {len(prs.slides)} slides!")
+    print(f"SUCCESS: Created {out_pptx} with {len(prs.slides)} slides!")
 
 if __name__ == '__main__':
     create_complete_presentation()
