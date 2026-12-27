@@ -18,3 +18,6 @@ Thumbs.db
 desktop.ini
 ~$*
 *.tmp
+
+# Generated intermediate HTML for IEEE paper PDF build
+paper/Fun_Society_Final_Paper.html
